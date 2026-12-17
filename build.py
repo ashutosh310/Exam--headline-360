@@ -1,5 +1,40 @@
 import json,html,os,re,shutil
 D=json.load(open('data/content.json',encoding='utf-8'));C=D['config'];e=lambda s:html.escape(str(s or ''))
+# Internship records are maintained independently of the RSS news feed.
+if os.path.exists('data/internships.json'):
+    from datetime import datetime, timezone, timedelta
+    now=datetime.now(timezone(timedelta(hours=5,minutes=30)))
+    listing=json.load(open('data/internships.json',encoding='utf-8'))
+    if isinstance(listing,list):
+        posts={p['id']:p for p in D['posts'] if not (p.get('cat')=='intern' and p.get('demo'))}
+        for raw in listing:
+            if not isinstance(raw,dict) or raw.get('cat')!='intern' or not re.fullmatch(r'intern-[a-z0-9-]+',str(raw.get('id',''))):
+                continue
+            p=dict(raw)
+            deadline=p.get('deadline')
+            flag='DEADLINE NOT ANNOUNCED'
+            closed=p.get('application_status')=='closed'
+            if deadline and re.fullmatch(r'\d{4}-\d{2}-\d{2}',str(deadline)):
+                try:
+                    days=(datetime.strptime(deadline,'%Y-%m-%d').date()-now.date()).days
+                    closed=closed or days<0
+                    if p.get('deadline_at'):
+                        try:
+                            instant=datetime.fromisoformat(p['deadline_at'])
+                            if instant.tzinfo is not None: closed=closed or now>instant
+                        except (ValueError,TypeError): pass
+                    flag='CLOSING TODAY' if days==0 else ('CLOSING SOON' if 0<days<=3 else 'OPEN')
+                except ValueError: pass
+            elif p.get('application_status')=='rolling':
+                flag='ROLLING / CHECK AVAILABILITY'
+            if closed: flag='CLOSED'
+            p['title']='['+flag+'] '+str(p.get('title','Internship'))
+            verified=p.get('verified_on') or 'Not stated'
+            fields=[('Organisation','source'),('Eligibility','eligibility'),('Location / mode','location'),('Duration','duration'),('Stipend','stipend'),('Application deadline','deadline_label')]
+            p['body']=' '.join([str(p.get('body',''))]+[label+': '+str(p.get(key) or 'Not specified')+'.' for label,key in fields]+['Last verified: '+verified+'.','Check the official notice before applying.'])
+            p['link']=p.get('link') if closed else (p.get('application_url') or p.get('link'))
+            posts[p['id']]=p
+        D['posts']=list(posts.values())
 CATS={'current':'Current affairs','legal':'Legal updates','mcq':'MCQs','intern':'Internships','notes':'Study notes'}
 CSS=""":root{--bg:#f5f6fa;--fg:#141b33;--card:#fff;--ink:#1f36a8;--mark:#ffcf33;--line:#dde1ee;color-scheme:light dark}
 @media(prefers-color-scheme:dark){:root{--bg:#0e1326;--fg:#e9ecf8;--card:#171e37;--ink:#a9b9ff;--mark:#766000;--line:#2b355c}}
