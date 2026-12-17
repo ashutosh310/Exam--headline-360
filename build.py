@@ -35,7 +35,23 @@ if os.path.exists('data/internships.json'):
             p['link']=p.get('link') if closed else (p.get('application_url') or p.get('link'))
             posts[p['id']]=p
         D['posts']=list(posts.values())
-CATS={'current':'Current affairs','legal':'Legal updates','mcq':'MCQs','intern':'Internships','notes':'Study notes'}
+# Supreme Court judgments use an independent, source-verified editorial feed.
+if os.path.exists('data/supreme-court.json'):
+    from urllib.parse import urlparse
+    sc_records=json.load(open('data/supreme-court.json',encoding='utf-8'))
+    if isinstance(sc_records,list):
+        known={p['id']:p for p in D['posts']}
+        for record in sc_records:
+            if not isinstance(record,dict) or record.get('cat')!='sc' or not re.fullmatch(r'sc-[a-z0-9-]+',str(record.get('id',''))):
+                continue
+            link=urlparse(str(record.get('link','')))
+            if link.scheme!='https' or link.hostname not in ('www.sci.gov.in','sci.gov.in','api.sci.gov.in','scr.sci.gov.in'):
+                continue
+            if not all(isinstance(record.get(k),str) and record[k] for k in ('title','date','body')):
+                continue
+            known[record['id']]=record
+        D['posts']=list(known.values())
+CATS={'current':'Current affairs','legal':'Legal updates','mcq':'MCQs','intern':'Internships','notes':'Study notes','sc':'SC Judgments'}
 CSS=""":root{--bg:#f5f6fa;--fg:#141b33;--card:#fff;--ink:#1f36a8;--mark:#ffcf33;--line:#dde1ee;color-scheme:light dark}
 @media(prefers-color-scheme:dark){:root{--bg:#0e1326;--fg:#e9ecf8;--card:#171e37;--ink:#a9b9ff;--mark:#766000;--line:#2b355c}}
 *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.6 system-ui,sans-serif}a{color:var(--ink)}
@@ -54,7 +70,7 @@ def ad():
 def page(path,title,desc,body):
     url=C['site_url'].rstrip('/')+'/'+path.replace('index.html','')
     ads=f'<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client={e(C["adsense_client"])}" crossorigin="anonymous"></script>' if C.get('adsense_client') else ''
-    nav=''.join(f'<a href="/{k}.html">{v}</a>' for k,v in CATS.items())
+    nav=''.join(f'<a href="/{k}.html">{v}</a>' for k,v in CATS.items())+'<a href="https://www.sci.gov.in/live-streaming/" target="_blank" rel="noopener noreferrer">Court Live (Official)</a>'
     open('site/'+path,'w',encoding='utf-8').write(f'''<!doctype html><html lang="en-IN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>{e(title)}</title><meta name="description" content="{e(desc)}"><link rel="canonical" href="{e(url)}"><meta property="og:title" content="{e(title)}"><meta property="og:description" content="{e(desc)}"><link rel="alternate" type="application/rss+xml" href="/feed.xml">{ads}<style>{CSS}</style></head><body><header><a class="brand" href="/">Exam Headlines 360</a><nav>{nav}</nav></header><main>{body}{ad()}</main><footer><a href="/sources.html">Official sources</a> | <a href="/about.html">About, privacy and disclaimer</a></<p style="text-align:center;">© 2026 Exam Headlines 360. All Rights Reserved. Founded by Ashutosh.</p></footer>><script>{JS}</script></body></html>''')
 def card(p):
     h=f'<article><h2><a href="/{p["id"]}.html">{e(p["title"])}</a></h2><small>{e(p["date"])}, {CATS[p["cat"]]}{", "+e(p["source"]) if p.get("source") else ""}</small> '+('<span class="demo">Demo content</span>' if p.get('demo') else '')
@@ -67,7 +83,8 @@ shutil.rmtree('site',True);os.mkdir('site')
 P=sorted([p for p in D['posts'] if p.get('status')=='published' and re.fullmatch(r'[a-z0-9-]+',p['id'])],key=lambda p:p['date'],reverse=True)
 search='<input id="s" placeholder="Search this page" aria-label="Search this page">'
 page('index.html','Exam Headlines 360: UPSC, Judiciary and Law','Current affairs, legal updates, MCQs, notes and internships.','<h1>Today’s reading for UPSC, Judiciary and law exams</h1>'+search+''.join(map(card,P[:60])))
-for k,v in CATS.items(): page(k+'.html',v+' | Exam Headlines 360',v+' for Indian exam aspirants.',f'<h1>{v}</h1>'+search+''.join(card(p) for p in P if p['cat']==k))
+sc_tools='<article><h2>Supreme Court official resources</h2><p><a href="https://www.sci.gov.in/live-streaming/" target="_blank" rel="noopener noreferrer">Watch available court hearings and previous sessions</a> | <a href="https://www.sci.gov.in/cause-list/" target="_blank" rel="noopener noreferrer">Cause list</a> | <a href="https://www.sci.gov.in/judgements-case-no/" target="_blank" rel="noopener noreferrer">Search judgments</a></p><p>Live streams are hosted by the Supreme Court; availability depends on the Court. This website does not record or rebroadcast hearings. Read full judgments before relying on any educational commentary.</p></article>'
+for k,v in CATS.items(): page(k+'.html',v+' | Exam Headlines 360',v+' for Indian exam aspirants.',f'<h1>{v}</h1>'+ (sc_tools if k=='sc' else '')+search+''.join(card(p) for p in P if p['cat']==k))
 for p in P: page(p['id']+'.html',p['title'],p.get('body','')[:155],card(p))
 page('about.html', 'About, Privacy Policy and Terms | Exam Headlines 360', 'Privacy policy, terms of use, copyright and legal disclaimer.', f'''
 <h1>About Exam Headlines 360</h1>
