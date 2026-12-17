@@ -1,0 +1,89 @@
+{
+ "config": {
+  "site_url": "https://example.pages.dev",
+  "email": "you@example.com",
+  "adsense_client": "",
+  "adsense_slot": "",
+  "feeds": [
+   {
+    "source": "PIB",
+    "url": "https://pib.gov.in/RssMain.aspx?ModId=6&Lang=1&Regid=3",
+    "cat": "current",
+    "auto": true
+   },
+   {
+    "source": "RBI press release",
+    "url": "https://www.rbi.org.in/pressreleases_rss.xml",
+    "cat": "current",
+    "auto": true
+   },
+   {
+    "source": "RBI notification",
+    "url": "https://www.rbi.org.in/notifications_rss.xml",
+    "cat": "legal",
+    "auto": true
+   },
+   {
+    "source": "SEBI",
+    "url": "https://www.sebi.gov.in/sebirss.xml",
+    "cat": "legal",
+    "auto": true
+   }
+  ]
+ },
+ "posts": [
+  {
+   "id": "demo-current",
+   "cat": "current",
+   "title": "How to read a government press release",
+   "body": "Note the ministry, the scheme or law involved, and the syllabus topic it connects to.",
+   "date": "2026-12-17",
+   "status": "published",
+   "demo": true
+  },
+  {
+   "id": "demo-legal",
+   "cat": "legal",
+   "title": "Bharatiya Nyaya Sanhita, 2023",
+   "body": "The BNS replaced the Indian Penal Code with effect from 1 July 2024.",
+   "date": "2026-12-17",
+   "status": "published",
+   "demo": true
+  },
+  {
+   "id": "demo-mcq",
+   "cat": "mcq",
+   "title": "Constitutional remedies",
+   "body": "Which Article lets a person move the Supreme Court to enforce Fundamental Rights?",
+   "date": "2026-12-17",
+   "status": "published",
+   "options": [
+    "Article 14",
+    "Article 32",
+    "Article 226",
+    "Article 368"
+   ],
+   "answer": 1,
+   "why": "Article 32. Article 226 concerns High Courts.",
+   "demo": true
+  },
+  {
+   "id": "demo-intern",
+   "cat": "intern",
+   "title": "Sample internship alert (not a real opening)",
+   "body": "Format: organisation, eligibility, deadline, stipend and official application link.",
+   "date": "2026-12-17",
+   "status": "published",
+   "demo": true
+  },
+  {
+   "id": "demo-notes",
+   "cat": "notes",
+   "title": "Basic structure doctrine",
+   "body": "Kesavananda Bharati (1973) held that Parliament can amend the Constitution but cannot destroy its basic structure.",
+   "date": "2026-12-17",
+   "status": "published",
+   "demo": true
+  }
+ ]
+}
