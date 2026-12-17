@@ -8,7 +8,15 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+      - name: Refresh official legal notices and judgments
+        run: python3 fetch_legal.py
+        continue-on-error: true
+      - name: Commit legal updates
+        run: |
+          git config user.name bot && git config user.email bot@users.noreply.github.com
+          git add data/internships.json data/supreme-court.json
+          git diff --cached --quiet || (git commit -m "Refresh official legal notices" && git push)
       - run: python3 fetch.py
       - run: |
           git config user.name bot && git config user.email bot@users.noreply.github.com
-          git add data && (git diff --cached --quiet || (git commit -m "New updates" && git push))
+          git add data/content.json && (git diff --cached --quiet || (git commit -m "New updates" && git push))
