@@ -34,7 +34,60 @@ search='<input id="s" placeholder="Search this page" aria-label="Search this pag
 page('index.html','Exam Headlines 360: UPSC, Judiciary and Law','Current affairs, legal updates, MCQs, notes and internships.','<h1>Today’s reading for UPSC, Judiciary and law exams</h1>'+search+''.join(map(card,P[:60])))
 for k,v in CATS.items(): page(k+'.html',v+' | Exam Headlines 360',v+' for Indian exam aspirants.',f'<h1>{v}</h1>'+search+''.join(card(p) for p in P if p['cat']==k))
 for p in P: page(p['id']+'.html',p['title'],p.get('body','')[:155],card(p))
-page('about.html','About and privacy','Privacy and disclaimer.',f'<h1>About</h1><p>Educational information only, not legal advice. Verify with official sources. Items marked demo are examples. If ads are enabled, Google and its partners may use cookies. Contact: {e(C["email"])}</p>')
+page('about.html', 'About, Privacy Policy and Terms | Exam Headlines 360', 'Privacy policy, terms of use, copyright and legal disclaimer.', f'''
+<h1>About Exam Headlines 360</h1>
+<p>Exam Headlines 360 is an independent educational platform founded by Ashutosh, dedicated to UPSC, Judiciary, law students and competitive examination aspirants.</p>
+
+<h1>Privacy Policy</h1>
+
+<h2>1. Information Collection</h2>
+<p>Our website does not currently require visitors to create an account. Hosting providers may process IP addresses, browser information and technical logs for website operation and security.</p>
+
+<h2>2. Cookies and Advertising</h2>
+<p>If advertising is enabled, third-party vendors, including Google, may use cookies, web beacons, IP addresses and other identifiers to deliver and measure advertisements based on visits to this or other websites.</p>
+<p>Users can manage personalised advertising through <a href="https://myadcenter.google.com/">Google My Ad Center</a>. Learn more about <a href="https://policies.google.com/technologies/partner-sites">how Google uses data</a>.</p>
+
+<h2>3. External Links</h2>
+<p>We provide links to government websites and other external resources. Their respective privacy policies govern their services.</p>
+
+<h2>4. Data Protection</h2>
+<p>We aim to take reasonable measures to protect personal information. Visitors may contact us regarding privacy concerns, corrections or applicable data protection rights.</p>
+
+<h1>Terms and Conditions</h1>
+
+<h2>1. Educational Purpose</h2>
+<p>All materials are provided for educational and informational purposes only.</p>
+
+<h2>2. Intellectual Property</h2>
+<p>Original content owned by Exam Headlines 360 is protected under applicable copyright law. Unauthorised commercial reproduction or redistribution is prohibited, subject to applicable legal exceptions.</p>
+
+<h2>3. Third-Party Content</h2>
+<p>Government publications, judgments, external articles and third-party materials remain subject to their respective ownership and usage terms. Exam Headlines 360 does not claim ownership of such materials.</p>
+
+<h2>4. Acceptable Use</h2>
+<p>Users must not misuse the website, distribute malicious software, attempt unauthorised access or interfere with website operations.</p>
+
+<h2>5. Accuracy of Information</h2>
+<p>Although we aim to provide accurate information, users should independently verify examination notices, judgments, internship deadlines and legal developments from official sources.</p>
+
+<h2>6. Limitation of Liability</h2>
+<p>To the extent permitted by applicable law, Exam Headlines 360 is not responsible for losses arising from reliance on website information or third-party services.</p>
+
+<h2>7. Amendments</h2>
+<p>These policies may be updated to reflect changes in our services, advertising practices or applicable law.</p>
+
+<h2>8. Governing Law</h2>
+<p>These terms are governed by the applicable laws of India, subject to mandatory legal protections.</p>
+
+<h1>Legal Disclaimer</h1>
+<p>Exam Headlines 360 is not affiliated with UPSC, any court, government ministry or recruitment authority. Website content does not constitute professional legal advice or guarantee examination success or internship selection.</p>
+
+<h2>Corrections and Copyright Complaints</h2>
+<p>For corrections, privacy concerns or copyright-related complaints, please contact: {e(C["email"])}.</p>
+
+<p>Last updated: 17 December 2026.</p>
+<p>© 2026 Exam Headlines 360. All rights reserved in original content.</p>
+''')
 S=[('PIB','https://pib.gov.in'),('Supreme Court of India','https://www.sci.gov.in'),('e-Gazette','https://egazette.gov.in'),('India Code','https://www.indiacode.nic.in'),('PRS Legislative Research (independent, not government)','https://prsindia.org'),('RBI','https://www.rbi.org.in'),('SEBI','https://www.sebi.gov.in'),('Ministry of External Affairs','https://www.mea.gov.in'),('UPSC','https://upsc.gov.in')]
 page('sources.html','Official sources | Exam Headlines 360','Primary sources for exam preparation.','<h1>Official sources</h1>'+''.join(f'<article><h2><a href="{u}">{n}</a></h2></article>' for n,u in S))
 B=C['site_url'].rstrip('/')
