@@ -1,0 +1,32 @@
+name: Refresh Bare Act reader text
+on:
+  push:
+    branches: [main]
+    paths: ['act_reader.py','data/bare-acts.json','.github/workflows/bare-act-reader.yml']
+  schedule:
+    - cron: '43 1 1 * *'
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: bare-act-reader
+  cancel-in-progress: false
+jobs:
+  extract:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install PDF text extractor
+        run: sudo apt-get update -qq && sudo apt-get install -y poppler-utils
+      - name: Extract official legal text
+        run: python3 act_reader.py
+      - name: Commit verified-source extracted text
+        run: |
+          git config user.name bot
+          git config user.email bot@users.noreply.github.com
+          git add data/act-text
+          if git diff --cached --quiet; then exit 0; fi
+          git commit -m "Refresh Bare Act reading text"
+          git pull --rebase origin main
+          git push
