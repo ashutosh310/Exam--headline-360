@@ -75,15 +75,17 @@ export async function onRequestGet(context){
   // Normalize cache key; arbitrary query parameters cannot create extra cache entries.
   const key=new Request(requestUrl.origin+'/api/court-board?court='+court);
   let cache;try{cache=caches.default;const hit=await cache.match(key);if(hit)return hit;}catch{}
-  const controller=new AbortController();const timer=setTimeout(()=>controller.abort(),8000);
+  const controller=new AbortController();const timer=setTimeout(()=>controller.abort(),18000);
+  let stage='source-fetch';
   try{
     const headers={Accept:court==='sc'?'text/html':'application/json','User-Agent':'ExamHeadlines360-public-court-board'};
     if(court==='delhi')headers['X-Requested-With']='XMLHttpRequest';
     const r=await fetch(court==='sc'?SOURCES.sc:delhiUrl(),{headers,signal:controller.signal,redirect:'error'});
-    const raw=await boundedText(r);const board=court==='sc'?parseSC(raw):parseDelhi(JSON.parse(raw));
+    if(!r.ok)return response({ok:false,court,source:SOURCES[court],reason:'source-http-'+r.status,error:'Official board unavailable. Use the official link.'},503);
+    stage='source-read';const raw=await boundedText(r);stage='source-format';const board=court==='sc'?parseSC(raw):parseDelhi(JSON.parse(raw));
     const result=response({ok:true,court,source:SOURCES[court],fetchedAt:new Date().toISOString(),...board},200,TTL);
     if(cache)context.waitUntil(cache.put(key,result.clone()).catch(()=>{}));
     return result;
-  }catch{return response({ok:false,court,source:SOURCES[court],error:'Official board unavailable or not current. Use the official link.'},503);}
+  }catch(e){const reason=controller.signal.aborted?'source-timeout':(/not dated today/.test(String(e?.message))?'source-old-date':stage);return response({ok:false,court,source:SOURCES[court],reason,error:'Official board unavailable or not current. Use the official link.'},503);}
   finally{clearTimeout(timer);}
 }
