@@ -1,0 +1,12 @@
+{
+  "demo": true,
+  "date": "demo",
+  "title": "Exam Headlines 360 | Channel introduction",
+  "description": "An introduction to the educational channel for UPSC, judiciary and law students.",
+  "sources": ["https://exam-headlines-360.pages.dev/"],
+  "scenes": [
+    {"language":"en","text":"Welcome to Exam Headlines Three Sixty. Study smarter and stay informed.","heading":"Study smarter. Stay informed.","caption":"Welcome to Exam Headlines 360."},
+    {"language":"hi","text":"अगर आप यूपीएससी, न्यायिक सेवा या कानून की पढ़ाई कर रहे हैं, तो यह चैनल आपके लिए है।","heading":"Made for exam aspirants","caption":"UPSC • Judicial services • Law students"},
+    {"language":"en","text":"Explore legal updates, current affairs and exam preparation resources. Always verify the official source.","heading":"Your next study session starts here","caption":"Learn the news, the law and the exam relevance."}
+  ]
+}
