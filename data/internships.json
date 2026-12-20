@@ -302,5 +302,24 @@
     "stipend": "₹20,000/month for eligible postgraduate candidates interning for at least three months; no other stipend specified",
     "verified_on": "2026-12-20",
     "application_status": "rolling"
+  },
+  {
+    "id": "intern-nalsa-digital-media-feb-2027",
+    "cat": "intern",
+    "title": "NALSA Digital Media Internship — February 2027",
+    "date": "2026-12-20",
+    "body": "Help develop legal-awareness social media content, short videos and outreach materials. The official notice directs applicants to its Google Form; open the linked notice to apply.",
+    "status": "published",
+    "source": "National Legal Services Authority",
+    "link": "https://nalsa.gov.in/internship-programme-2026/",
+    "application_url": "https://nalsa.gov.in/internship-programme-2026/",
+    "deadline": "2027-01-15",
+    "deadline_label": "15 January 2027 (time not specified)",
+    "application_status": "open",
+    "verified_on": "2026-12-20",
+    "eligibility": "Digital marketing qualification in progress or completed, plus previous relevant internship experience.",
+    "location": "Not specified in the notice",
+    "duration": "February 2027",
+    "stipend": "Not specified"
   }
 ]

@@ -80,7 +80,7 @@ def sc():
 SOURCES=[
 ('National Legal Services Authority','https://nalsa.gov.in/'),
 ('Law Commission of India','https://lawcommissionofindia.nic.in/notice-category/whats-new/'),
-('PRS Legislative Research','https://prsindia.org/aboutus/opportunities-at-prs'),
+('PRS Legislative Research','https://prsindia.org/careers/opportunities-at-prs'),
 ('National Human Rights Commission','https://nhrc.nic.in/whats-new'),
 ('Department of Legal Affairs','https://www.legalaffairs.gov.in/'),
 ]

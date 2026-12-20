@@ -1,0 +1,96 @@
+[
+  {
+    "date": "2026-12-20",
+    "status": "published",
+    "source": "Legislative Department — Constitution of India",
+    "link": "https://www.legislative.gov.in/static/uploads/2025/08/b9a933fb88c0a5afba254256bc55a3f0.pdf",
+    "id": "ed-20261220-mcq-article-32",
+    "cat": "mcq",
+    "title": "Constitutional remedies: Supreme Court",
+    "body": "Which Article guarantees the right to approach the Supreme Court for enforcement of fundamental rights?",
+    "options": [
+      "Article 136",
+      "Article 226",
+      "Article 32",
+      "Article 368"
+    ],
+    "answer": 2,
+    "why": "Article 32 guarantees that remedy. Article 226 concerns High Court writ jurisdiction."
+  },
+  {
+    "date": "2026-12-20",
+    "status": "published",
+    "source": "Legislative Department — Constitution of India",
+    "link": "https://www.legislative.gov.in/static/uploads/2025/08/b9a933fb88c0a5afba254256bc55a3f0.pdf",
+    "id": "ed-20261220-mcq-article-226",
+    "cat": "mcq",
+    "title": "High Court writ jurisdiction",
+    "body": "Which statement about High Court writ jurisdiction under Article 226 is correct?",
+    "options": [
+      "It is limited to fundamental rights.",
+      "It extends to fundamental rights and other legal purposes.",
+      "It can be exercised only by the Supreme Court.",
+      "It is available only in criminal matters."
+    ],
+    "answer": 1,
+    "why": "Article 226 is broader in scope because High Courts can issue writs for fundamental rights and other legal purposes."
+  },
+  {
+    "date": "2026-12-20",
+    "status": "published",
+    "source": "Legislative Department — Constitution of India",
+    "link": "https://www.legislative.gov.in/static/uploads/2025/08/b9a933fb88c0a5afba254256bc55a3f0.pdf",
+    "id": "ed-20261220-mcq-writ",
+    "cat": "mcq",
+    "title": "Writs: protection against unlawful detention",
+    "body": "Which writ is normally used to challenge unlawful detention?",
+    "options": [
+      "Mandamus",
+      "Quo warranto",
+      "Certiorari",
+      "Habeas corpus"
+    ],
+    "answer": 3,
+    "why": "Habeas corpus enables a court to examine whether detention is lawful."
+  },
+  {
+    "date": "2026-12-20",
+    "status": "published",
+    "source": "Legislative Department — Constitution of India",
+    "link": "https://www.legislative.gov.in/static/uploads/2025/08/b9a933fb88c0a5afba254256bc55a3f0.pdf",
+    "id": "ed-20261220-notes-writ-jurisdiction",
+    "cat": "notes",
+    "title": "Article 32 and Article 226: exam revision",
+    "body": "Article 32 protects the ability to seek enforcement of fundamental rights before the Supreme Court. Article 226 gives High Courts a wider power to issue writs for fundamental rights and other legal purposes, within the applicable territorial jurisdiction. Both provisions identify five types of writs. Exam tip: compare the forum, scope, jurisdiction and nature of the remedy; do not treat the two Articles as interchangeable."
+  },
+  {
+    "date": "2026-12-20",
+    "status": "published",
+    "source": "Legislative Department — Constitution of India",
+    "link": "https://www.legislative.gov.in/static/uploads/2025/08/b9a933fb88c0a5afba254256bc55a3f0.pdf",
+    "id": "ed-20261220-notes-writs",
+    "cat": "notes",
+    "title": "Five constitutional writs: a quick guide",
+    "body": "Habeas corpus tests the legality of detention. Mandamus directs a public authority to perform a required legal duty. Prohibition stops an inferior court or tribunal from exceeding its jurisdiction. Certiorari enables review and quashing of a legally defective decision within its scope. Quo warranto tests a person's legal entitlement to hold a public office. Availability depends on the facts and applicable law."
+  },
+  {
+    "id": "ed-20261220-current-india-eu-fta",
+    "cat": "current",
+    "title": "India–EU trade agreement: key exam themes",
+    "body": "A PIB backgrounder dated 17 December reports the signing of the India–EU Free Trade Agreement, covering services, goods, mobility and regulatory cooperation. For UPSC, review the distinction between preferential tariff access and implementation of an agreement, and examine safeguards for sensitive sectors. Consult the original backgrounder for the scope and terms.",
+    "date": "2026-12-20",
+    "status": "published",
+    "source": "PIB backgrounder, 17 December 2026",
+    "link": "https://static.pib.gov.in/WriteReadData/specificdocs/documents/2026/dec/doc_10791_20261217_18261601.pdf"
+  },
+  {
+    "id": "ed-20261220-current-india-us-bta",
+    "cat": "current",
+    "title": "India–US interim trade agreement: negotiation versus commencement",
+    "body": "The PIB FAQ dated 16 December reports that India and the United States substantially concluded negotiations on their interim bilateral trade agreement on 15 December. The agreement still requires signature of the final text and completion of domestic procedures before entering into force. Exam focus: trade negotiations, market access and the difference between conclusion of talks and legal commencement.",
+    "date": "2026-12-20",
+    "status": "published",
+    "source": "PIB FAQ, 16 December 2026",
+    "link": "https://static.pib.gov.in/WriteReadData/specificdocs/documents/2026/dec/doc_10779_20261216_19122101.pdf"
+  }
+]
