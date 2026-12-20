@@ -40,8 +40,10 @@ def links(url):
 
 def load(path):
     return {p['id']:p for p in json.loads(Path(path).read_text(encoding='utf-8'))}
-def save(path, records):
-    data=sorted(records.values(), key=lambda p:p['date'],reverse=True)[:500]
+def save(path, records, prioritize_published=False):
+    data=sorted(records.values(), key=lambda p:(
+        prioritize_published and p.get('status')=='published', p['date']
+    ),reverse=True)[:500]
     Path(path).write_text(json.dumps(data,ensure_ascii=False,indent=2)+'\n',encoding='utf-8')
 def safe(t):
     return not re.search(r'\b[A-Z]{5}\d{4}[A-Z]\b|\b\d{10,}\b|[\w.+-]+@[\w.-]+\.[a-z]{2,}|\b(?:POCSO|rape|sexual assault|victim|minor child)\b',t,re.I)
@@ -100,10 +102,10 @@ def internships():
                 if not re.search(r'\b(?:notice|application|programme|program|scheme|invitation|opportunit)',title,re.I): continue
                 key='intern-notice-'+hashlib.sha256(href.encode()).hexdigest()[:16]
                 if key in rows: continue
-                rows[key]=dict(id=key,cat='intern',title=title,date=str(TODAY),body='Automatically discovered official internship notice; application availability and deadline must be confirmed from the source.',status='published',source=org,link=href,application_url=href,deadline=None,deadline_label='See official notice (not automatically verified)',application_status='unverified',verified_on=str(TODAY))
+                rows[key]=dict(id=key,cat='intern',title=title,date=str(TODAY),body='Automatically discovered official internship notice; application availability and deadline must be confirmed from the source.',status='draft',source=org,link=href,deadline=None,application_status='unverified')
                 seen.add(href)
         except Exception as ex: print('Internship source failed:',type(ex).__name__,org)
-    if ok: save(path,rows)
+    if ok: save(path,rows,prioritize_published=True)
     else: print('::warning::All internship sources failed; retained existing notices.')
     print('Internship sources reached:',ok,'of',len(SOURCES))
     return bool(ok)

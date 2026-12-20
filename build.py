@@ -16,6 +16,9 @@ if os.path.exists('data/internships.json'):
         for raw in listing:
             if not isinstance(raw,dict) or raw.get('cat')!='intern' or not re.fullmatch(r'intern-[a-z0-9-]+',str(raw.get('id',''))):
                 continue
+            # Discovery is not verification; exclude review drafts from all public pages.
+            if raw.get('status')!='published' or raw.get('application_status')=='unverified':
+                continue
             p=dict(raw)
             deadline=p.get('deadline')
             flag='DEADLINE NOT ANNOUNCED'
