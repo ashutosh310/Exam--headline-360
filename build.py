@@ -6,6 +6,17 @@ import learning_hub as lh
 import career_tracker as ct
 import bilingual_ui as bi
 D=json.load(open('data/content.json',encoding='utf-8'));C=D['config'];e=lambda s:html.escape(str(s or ''))
+D['posts']=[p for p in D['posts'] if not p.get('demo') and not str(p.get('id','')).startswith('demo-')]
+# Editorial data is independent of the periodically updated RSS database.
+if os.path.exists('data/editorial.json'):
+    from urllib.parse import urlparse
+    known={p['id']:p for p in D['posts']}
+    for p in json.load(open('data/editorial.json',encoding='utf-8')):
+        if not isinstance(p,dict) or p.get('demo') or not re.fullmatch(r'ed-[a-z0-9-]+',str(p.get('id',''))): continue
+        if p.get('cat') not in ('current','legal','mcq','notes') or p.get('status')!='published' or not p.get('body') or not p.get('title') or not p.get('date') or urlparse(str(p.get('link',''))).scheme!='https': continue
+        if p['cat']=='mcq' and not (isinstance(p.get('options'),list) and len(p['options'])==4 and type(p.get('answer')) is int and 0<=p['answer']<4 and p.get('why')): continue
+        known[p['id']]=p
+    D['posts']=list(known.values())
 # Internship records are maintained independently of the RSS news feed.
 if os.path.exists('data/internships.json'):
     from datetime import datetime, timezone, timedelta
@@ -16,10 +27,8 @@ if os.path.exists('data/internships.json'):
         for raw in listing:
             if not isinstance(raw,dict) or raw.get('cat')!='intern' or not re.fullmatch(r'intern-[a-z0-9-]+',str(raw.get('id',''))):
                 continue
-            # Discovery is not verification; exclude review drafts from all public pages.
-            if raw.get('status')!='published' or raw.get('application_status')=='unverified':
-                continue
             p=dict(raw)
+            if p.get('demo') or p.get('status')!='published' or p.get('application_status') not in ('open','rolling','closed'): continue
             deadline=p.get('deadline')
             flag='DEADLINE NOT ANNOUNCED'
             closed=p.get('application_status')=='closed'
@@ -41,7 +50,7 @@ if os.path.exists('data/internships.json'):
             verified=p.get('verified_on') or 'Not stated'
             fields=[('Organisation','source'),('Eligibility','eligibility'),('Location / mode','location'),('Duration','duration'),('Stipend','stipend'),('Application deadline','deadline_label')]
             p['body']=' '.join([str(p.get('body',''))]+[label+': '+str(p.get(key) or 'Not specified')+'.' for label,key in fields]+['Last verified: '+verified+'.','Check the official notice before applying.'])
-            p['link']=p.get('link') if closed else (p.get('application_url') or p.get('link'))
+            if closed: p.pop('application_url',None)
             posts[p['id']]=p
         D['posts']=list(posts.values())
 # Supreme Court judgments use an independent, source-verified editorial feed.
@@ -93,7 +102,7 @@ CSS+=""" .founder-box{display:grid;grid-template-columns:76px minmax(0,1fr);gap:
 WA_SUPPORT='https://wa.me/919555160973?text=Hi%2C%20I%20need%20help%20with%20Exam%20Headlines%20360.'
 JS+="\n"+sf.JS+"\n"+ar.JS+"\n"+st.JS+"\n"+lh.JS+"\n"+ct.JS+"\n"+bi.JS
 def ad():
-    if not C.get('adsense_client'): return '<div class="ad">Advertisement space</div>'
+    if not C.get('adsense_client'): return ''
     return f'<ins class="adsbygoogle" style="display:block" data-ad-client="{e(C["adsense_client"])}" data-ad-slot="{e(C.get("adsense_slot"))}" data-ad-format="auto"></ins><script>(adsbygoogle=window.adsbygoogle||[]).push({{}})</script>'
 CSS+=""" .site-date{display:flex;align-items:center;justify-content:flex-end;margin:4px 0 2px;font-size:12px;line-height:1.4;color:var(--muted);font-weight:650;font-variant-numeric:tabular-nums}.site-date[hidden]{display:none}@media(max-width:720px){.site-date{justify-content:flex-start;margin-top:6px}} """
 JS+="""
@@ -123,6 +132,8 @@ def card(p):
     if p.get('options'):
         h+=f'<div data-a="{int(p["answer"])}" data-w="{e(p.get("why"))}">'+''.join(f'<button type="button" aria-pressed="false">{e(o)}</button>' for o in p['options'])+'<output aria-live="polite"></output></div>'
     if str(p.get('link','')).startswith('https://'): h+=f'<p><a class="source-link" href="{e(p["link"])}" rel="noopener">Read the official source</a></p>'
+    if p.get('cat')=='intern' and str(p.get('application_url','')).startswith('https://') and p.get('application_url')!=p.get('link'):
+        h+=f'<p><a class="pill-link" href="{e(p["application_url"])}" rel="noopener">Application portal</a></p>'
     return h+sf.share_link(C['site_url'].rstrip('/')+'/'+p['id']+'.html',p['title'])+'</article>'
 def toolsbar(group=False):
     cats='<select id="category-filter" aria-label="Filter category"><option value="">All categories</option>'+''.join(f'<option value="{k}">{e(v)}</option>' for k,v in CATS.items())+'</select>' if group else ''
@@ -134,11 +145,30 @@ for p in D['posts']:
     for field in ('title','body'):
         if isinstance(p.get(field),str):
             p[field]=re.sub(r'\b[A-Z]{5}\d{4}[A-Z]\b','[identifier redacted]',p[field],flags=re.I)
-P=sorted([p for p in D['posts'] if p.get('status')=='published' and re.fullmatch(r'[a-z0-9-]+',p['id'])],key=lambda p:p['date'],reverse=True)
+# English-first presentation: retain untranslated source records without showing mixed-language headlines.
+for p in D['posts']:
+    p['title']=bi.TITLE_EN.get(p.get('title',''),p.get('title',''))
+P=sorted([p for p in D['posts'] if p.get('status')=='published' and p.get('cat') in CATS and not p.get('demo') and re.fullmatch(r'[a-z0-9-]+',p['id']) and not re.search(r'[\u0900-\u097f]',p.get('title','')+' '+p.get('body',''))],key=lambda p:p['date'],reverse=True)
+def latest_strip():
+    rows=[]
+    for key in ('current','legal','sc','intern','mcq','notes'):
+        records=[p for p in P if p['cat']==key]
+        dates=[p.get('verified_on') or p['date'] for p in records]
+        label='Latest '+('verification' if key=='intern' else 'entry')
+        date=max(dates) if dates else 'No verified entries'
+        rows.append(f'<a href="/{key}.html"><strong>{e(CATS[key])}</strong><small>{label}: {e(date)}</small></a>')
+    return '<section class="publication-strip" aria-label="Latest publication dates">'+''.join(rows)+'</section>'
+CSS+=""".publication-strip{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1px;background:var(--line);border:1px solid var(--line);border-radius:14px;overflow:hidden;margin:0 0 26px;box-shadow:var(--shadow)}.publication-strip a{display:grid;gap:3px;padding:15px 19px;background:var(--surface);text-decoration:none}.publication-strip strong{color:var(--text);font-size:15px}.publication-strip small{font-size:12px}.publication-strip a:hover{background:var(--surface2)}.section-intro{max-width:760px;color:var(--muted)}.founder-box{background:var(--surface)!important}.founder-role{color:var(--muted)!important}.cards article h2 a{color:var(--text);text-decoration:none}.cards article h2 a:hover{color:var(--blue);text-decoration:underline}article .card-date{font-variant-numeric:tabular-nums}.reading-controls{margin-bottom:10px}@media(max-width:720px){.publication-strip{grid-template-columns:repeat(2,minmax(0,1fr))}.publication-strip a{padding:12px}}"""
+
 search=toolsbar()
-page('index.html','Exam Headlines 360: UPSC, Judiciary and Law','Current affairs, legal updates, MCQs, notes and internships.','<section class="hero"><div><span class="eyebrow">UPSC · Judiciary · Law</span><h1>Stay informed.<br>Study smarter.</h1><p>Current affairs, court decisions, internships and legal resources for your exam preparation.</p><div class="hero-actions"><a class="pill-link" href="/bare-acts.html">Browse Bare Acts</a><a class="pill-link secondary" href="/mcq.html">Practice MCQs</a></div></div><div class="hero-side"><small>Quick access</small><a href="/sc.html">Supreme Court judgments ↗</a><a href="/intern.html">Internship opportunities ↗</a><a href="/current.html">Latest current affairs ↗</a></div></section>'+ct.home()+lh.home()+st.home()+sf.home_extras(P)+'<h2>Latest updates</h2>'+toolsbar(True)+grid(map(card,P[:60])))
+page('index.html','Exam Headlines 360: UPSC, Judiciary and Law','Current affairs, legal updates, MCQs, notes and internships.','<section class="hero"><div><span class="eyebrow">UPSC · Judiciary · Law</span><h1>Stay informed.<br>Study smarter.</h1><p>Current affairs, court decisions, internships and legal resources for your exam preparation.</p><div class="hero-actions"><a class="pill-link" href="/bare-acts.html">Browse Bare Acts</a><a class="pill-link secondary" href="/mcq.html">Practice MCQs</a></div></div><div class="hero-side"><small>Quick access</small><a href="/sc.html">Supreme Court judgments ↗</a><a href="/intern.html">Internship opportunities ↗</a><a href="/current.html">Latest current affairs ↗</a></div></section>'+latest_strip()+ct.home()+lh.home()+st.home()+sf.home_extras(P)+'<h2>Latest updates</h2>'+toolsbar(True)+grid(map(card,P[:60])))
 sc_tools='<article><h2>Supreme Court official resources</h2><p><a href="https://www.sci.gov.in/live-streaming/" target="_blank" rel="noopener noreferrer">Watch available court hearings and previous sessions</a> | <a href="https://www.sci.gov.in/cause-list/" target="_blank" rel="noopener noreferrer">Cause list</a> | <a href="https://www.sci.gov.in/judgements-case-no/" target="_blank" rel="noopener noreferrer">Search judgments</a></p><p>Live streams are hosted by the Supreme Court; availability depends on the Court. This website does not record or rebroadcast hearings. Read full judgments before relying on any educational commentary.</p></article>'
-for k,v in CATS.items(): page(k+'.html',v+' | Exam Headlines 360',v+' for Indian exam aspirants.',f'<h1>{v}</h1>'+ (sc_tools if k=='sc' else '')+search+grid(card(p) for p in P if p['cat']==k))
+for k,v in CATS.items():
+    items=[p for p in P if p['cat']==k]
+    if k=='intern':
+        items.sort(key=lambda p:(not p['title'].startswith('[CLOSED]'),p.get('verified_on','')),reverse=True)
+    intro={'intern':'Source-reviewed internship opportunities. Closed notices are listed after active opportunities. Confirm the deadline and availability on the official website.','mcq':'Practice original, source-backed questions with answer explanations.','notes':'Concise, source-backed revision notes for law and competitive examinations.'}.get(k,'')
+    page(k+'.html',v+' | Exam Headlines 360',v+' for Indian exam aspirants.',f'<h1>{v}</h1>'+ (f'<p class="section-intro">{e(intro)}</p>' if intro else '')+(sc_tools if k=='sc' else '')+(search+grid(card(p) for p in items) if items else '<p class="empty">No verified entries yet. Check back for the next update.</p>'))
 for p in P: page(p['id']+'.html',p['title'],p.get('body','')[:155],card(p))
 # Public legal texts open in dedicated reader pages.
 acts = json.load(open('data/bare-acts.json', encoding='utf-8'))
@@ -205,7 +235,7 @@ page('about.html', 'About, Privacy Policy and Terms | Exam Headlines 360', 'Priv
 <p>Exam Headlines 360 is not affiliated with UPSC, any court, government ministry or recruitment authority. Website content does not constitute professional legal advice or guarantee examination success or internship selection.</p>
 
 <h2>Student Support</h2><p>For website support, contact <a href="{WA_SUPPORT}" target="_blank" rel="noopener noreferrer">Exam Headlines 360 on WhatsApp</a>. Please do not share passwords or OTPs.</p>\n<h2>Corrections and Copyright Complaints</h2>
-<p>For corrections, privacy concerns or copyright-related complaints, please contact: {e(C["email"])}.</p>
+<p>For corrections, privacy concerns or copyright-related complaints, please use <a href="{WA_SUPPORT}" target="_blank" rel="noopener noreferrer">website support</a>.</p>
 
 <p>Last updated: 17 December 2026.</p>
 <p>© 2026 Exam Headlines 360. All rights reserved in original content.</p>
