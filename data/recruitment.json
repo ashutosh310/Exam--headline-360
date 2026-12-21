@@ -140,10 +140,12 @@
       "id": "ut-laws-2026",
       "title": "Union Territories Laws (Amendment) Act, 2026",
       "date": "2026-12-12",
-      "status": "Act published — check commencement",
-      "summary": "Act No. 22 of 2026 concerns the Government of Union Territories Act 1963, Government of NCT of Delhi Act 1991 and Jammu and Kashmir Reorganisation Act 2019. Section 1 provides for commencement by separate notification; check the Gazette for the latest commencement position.",
+      "status": "Commencement notified",
+      "summary": "Act No. 22 of 2026 received presidential assent and was published on 12 December 2026. It amends the Government of Union Territories Act 1963, Government of NCT of Delhi Act 1991 and Jammu and Kashmir Reorganisation Act 2019. Notification S.O. 6789(E) appoints 12 December 2026 as the commencement date.",
       "source": "https://egazette.gov.in/WriteReadData/2026/278680.pdf",
-      "verified": "2026-12-18"
+      "verified": "2026-12-21",
+      "commencement": "2026-12-12",
+      "commencement_source": "https://egazette.gov.in/WriteReadData/2026/278702.pdf#page=2"
     }
   ]
 }
