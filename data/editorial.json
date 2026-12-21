@@ -92,5 +92,135 @@
     "status": "published",
     "source": "PIB FAQ, 16 December 2026",
     "link": "https://static.pib.gov.in/WriteReadData/specificdocs/documents/2026/dec/doc_10779_20261216_19122101.pdf"
+  },
+  {
+    "id": "ed-20261221-current-winter-session",
+    "cat": "current",
+    "title": "Winter Session 2026: parliamentary business and scrutiny",
+    "body": "The Ministry of Parliamentary Affairs reported on 20 December that the Winter Session was scheduled for 21–30 December, with seven sittings and eight proposed government business items, including one financial item. These are planned proceedings, not evidence that any bill has passed. For UPSC, distinguish introduction, parliamentary approval and commencement of legislation. A useful mains question is how limited sitting time affects legislative scrutiny and accountability.",
+    "date": "2026-12-21",
+    "status": "published",
+    "source": "PIB / Ministry of Parliamentary Affairs — 20 December 2026",
+    "link": "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2352096&lang=1&reg=3"
+  },
+  {
+    "id": "ed-20261221-current-semicon-design",
+    "cat": "current",
+    "title": "Semicon 2.0: why domestic chip design matters",
+    "body": "On 19 December, MeitY announced the launch of the chip-design component and application portal under Semicon 2.0. The policy includes public co-investment with venture funds, milestone-based advance support and incentives linked to market deployment. Design capability and domestic intellectual property can help firms capture more value even when fabrication occurs elsewhere. The stated workforce and industry goals are future targets, not achieved outcomes. For mains, examine the complementary roles of design, fabrication, packaging and skilled labour.",
+    "date": "2026-12-21",
+    "status": "published",
+    "source": "PIB / Ministry of Electronics and IT — 19 December 2026",
+    "link": "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2351749&lang=1&reg=1"
+  },
+  {
+    "id": "ed-20261221-mcq-plaint-cause",
+    "cat": "mcq",
+    "title": "Civil procedure: cause of action",
+    "body": "A plaint discloses no cause of action. Which provision governs rejection on this ground?",
+    "date": "2026-12-21",
+    "status": "published",
+    "source": "India Code — Code of Civil Procedure, 1908, Order VII",
+    "link": "https://www.indiacode.nic.in/bitstream/123456789/2191/5/190805.pdf#page=100",
+    "options": [
+      "Order VII Rule 10",
+      "Order VII Rule 11(a)",
+      "Order XXIII Rule 1",
+      "Order XXII Rule 1"
+    ],
+    "answer": 1,
+    "why": "Order VII Rule 11(a) addresses absence of a disclosed cause of action."
+  },
+  {
+    "id": "ed-20261221-mcq-plaint-valuation",
+    "cat": "mcq",
+    "title": "Civil procedure: undervaluation",
+    "body": "A court directs correction of an undervalued relief, but the plaintiff fails to comply within the fixed time. What follows under Order VII Rule 11(b)?",
+    "date": "2026-12-21",
+    "status": "published",
+    "source": "India Code — Code of Civil Procedure, 1908, Order VII",
+    "link": "https://www.indiacode.nic.in/bitstream/123456789/2191/5/190805.pdf#page=100",
+    "options": [
+      "Automatic transfer",
+      "Mandatory mediation",
+      "Rejection of plaint",
+      "Automatic decree for plaintiff"
+    ],
+    "answer": 2,
+    "why": "Failure to correct the valuation within the allowed time attracts rejection under clause (b)."
+  },
+  {
+    "id": "ed-20261221-mcq-specific-relief-defence",
+    "cat": "mcq",
+    "title": "Specific relief: contractual defences",
+    "body": "Which section permits a defendant to raise available contractual defences in a claim for relief under Chapter II of the Specific Relief Act?",
+    "date": "2026-12-21",
+    "status": "published",
+    "source": "India Code — Specific Relief Act, 1963; section 10 substituted effective 1 October 2018",
+    "link": "https://www.indiacode.nic.in/bitstream/123456789/1583/7/A1963-47.pdf#page=5",
+    "options": [
+      "Section 9",
+      "Section 10",
+      "Section 8",
+      "Section 6"
+    ],
+    "answer": 0,
+    "why": "Section 9 preserves contractual defences subject to the Act."
+  },
+  {
+    "id": "ed-20261221-mcq-specific-performance",
+    "cat": "mcq",
+    "title": "Specific performance after the 2018 amendment",
+    "body": "Which statement best describes section 10 of the Specific Relief Act as substituted in 2018?",
+    "date": "2026-12-21",
+    "status": "published",
+    "source": "India Code — Specific Relief Act, 1963; section 10 substituted effective 1 October 2018",
+    "link": "https://www.indiacode.nic.in/bitstream/123456789/1583/7/A1963-47.pdf#page=5",
+    "options": [
+      "Specific performance is prohibited",
+      "Only damages are permitted",
+      "It applies only to government contracts",
+      "Specific performance is to be enforced subject to specified statutory limitations"
+    ],
+    "answer": 3,
+    "why": "Section 10 is subject to section 11(2) and sections 14 and 16."
+  },
+  {
+    "id": "ed-20261221-mcq-movable-property",
+    "cat": "mcq",
+    "title": "Specific relief: recovery of movable property",
+    "body": "Under section 8, which circumstance can justify compelling a non-owner in possession to deliver a particular movable item?",
+    "date": "2026-12-21",
+    "status": "published",
+    "source": "India Code — Specific Relief Act, 1963; section 10 substituted effective 1 October 2018",
+    "link": "https://www.indiacode.nic.in/bitstream/123456789/1583/7/A1963-47.pdf#page=5",
+    "options": [
+      "The claimant has no right to possession",
+      "Money cannot adequately compensate the loss",
+      "The item is necessarily immovable",
+      "The defendant must always be its owner"
+    ],
+    "answer": 1,
+    "why": "Inadequacy of monetary compensation is one of the statutory grounds."
+  },
+  {
+    "id": "ed-20261221-notes-plaint-rejection",
+    "cat": "notes",
+    "title": "Order VII CPC: rejection versus return of plaint",
+    "body": "Return concerns presenting a plaint before the proper court; rejection concerns statutory defects. For example, failure to disclose a cause of action attracts Rule 11(a). Undervaluation attracts Rule 11(b) if the plaintiff fails to correct it within the time fixed. In a problem answer, identify the defect, select the applicable rule, and explain the procedural consequence. Do not confuse rejection with a finding after trial on disputed evidence.",
+    "date": "2026-12-21",
+    "status": "published",
+    "source": "India Code — Code of Civil Procedure, 1908, Order VII",
+    "link": "https://www.indiacode.nic.in/bitstream/123456789/2191/5/190805.pdf#page=100"
+  },
+  {
+    "id": "ed-20261221-notes-specific-relief-contract",
+    "cat": "notes",
+    "title": "Specific Relief Act: contractual enforcement revision",
+    "body": "Section 9 concerns defences grounded in contract law. Section 10, as substituted in 2018, directs enforcement of specific performance subject to section 11(2) and sections 14 and 16. In a problem question, first establish the contract and the relief sought, then consider contractual defences and statutory restrictions. Do not treat the amended section as an unconditional entitlement. Section 8 separately addresses delivery of particular movable property by a non-owner in possession in specified circumstances.",
+    "date": "2026-12-21",
+    "status": "published",
+    "source": "India Code — Specific Relief Act, 1963; section 10 substituted effective 1 October 2018",
+    "link": "https://www.indiacode.nic.in/bitstream/123456789/1583/7/A1963-47.pdf#page=5"
   }
 ]
