@@ -1,5 +1,24 @@
 [
   {
+    "id": "intern-clpr-rolling",
+    "cat": "intern",
+    "title": "Centre for Law and Policy Research – Rolling Internships",
+    "body": "CLPR invites applications for research, policy development and outreach internships. Submit a resume, relevant writing samples and a statement of purpose of up to 300 words through the official website. Placement depends on availability.",
+    "date": "2026-12-21",
+    "status": "published",
+    "source": "Centre for Law and Policy Research",
+    "link": "https://clpr.org.in/contact-us/",
+    "application_url": "https://clpr.org.in/contact-us/",
+    "deadline": null,
+    "deadline_label": "Apply at least one month before preferred internship period",
+    "eligibility": "Fourth- or fifth-year undergraduate students, graduate or postgraduate students; primarily law students, but other relevant backgrounds welcomed.",
+    "location": "Mode and internship location not specified on programme page",
+    "duration": "Minimum four weeks",
+    "stipend": "Not specified",
+    "verified_on": "2026-12-21",
+    "application_status": "rolling"
+  },
+  {
     "id": "intern-dla-jan-2027",
     "cat": "intern",
     "title": "Department of Legal Affairs Internship – January 2027",
@@ -321,24 +340,5 @@
     "location": "Online",
     "duration": "22 September–3 October 2025",
     "stipend": "Cycle-specific stipend not reverified"
-  },
-  {
-    "id": "intern-clpr-rolling",
-    "cat": "intern",
-    "title": "Centre for Law and Policy Research – Rolling Internships",
-    "body": "CLPR invites applications for research, policy development and outreach internships. Submit a resume, relevant writing samples and a statement of purpose of up to 300 words through the official website. Placement depends on availability.",
-    "date": "2026-12-21",
-    "status": "published",
-    "source": "Centre for Law and Policy Research",
-    "link": "https://clpr.org.in/contact-us/",
-    "application_url": "https://clpr.org.in/contact-us/",
-    "deadline": null,
-    "deadline_label": "Apply at least one month before preferred internship period",
-    "eligibility": "Fourth- or fifth-year undergraduate students, graduate or postgraduate students; primarily law students, but other relevant backgrounds welcomed.",
-    "location": "Mode and internship location not specified on programme page",
-    "duration": "Minimum four weeks",
-    "stipend": "Not specified",
-    "verified_on": "2026-12-21",
-    "application_status": "rolling"
   }
 ]
