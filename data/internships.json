@@ -15,7 +15,7 @@
     "location": "Preference options: New Delhi, Kolkata, Chennai, Mumbai or Bengaluru; mode not expressly stated in notice",
     "duration": "January 2027",
     "stipend": "Not specified in the current notice",
-    "verified_on": "2026-12-20",
+    "verified_on": "2026-12-21",
     "application_status": "open"
   },
   {
@@ -34,7 +34,7 @@
     "location": "Department of Economic Affairs, New Delhi; office space provided; mode not expressly stated",
     "duration": "Three months, January–March 2027",
     "stipend": "Selected remunerated interns: ₹10,000/month (PG) or ₹20,000/month (PhD), payable after satisfactory completion and report submission; maximum 15 remunerated interns, remainder unpaid.",
-    "verified_on": "2026-12-20",
+    "verified_on": "2026-12-21",
     "application_status": "open"
   },
   {
@@ -53,7 +53,7 @@
     "location": "In person, New Delhi",
     "duration": "Minimum four weeks for current students; three to six months for recent postgraduates, extendable",
     "stipend": "₹20,000/month for eligible postgraduate candidates interning for at least three months; no other stipend specified",
-    "verified_on": "2026-12-20",
+    "verified_on": "2026-12-21",
     "application_status": "rolling"
   },
   {
@@ -69,7 +69,7 @@
     "deadline": "2027-01-15",
     "deadline_label": "15 January 2027 (time not specified)",
     "application_status": "open",
-    "verified_on": "2026-12-20",
+    "verified_on": "2026-12-21",
     "eligibility": "Digital marketing qualification in progress or completed, plus previous relevant internship experience.",
     "location": "Not specified in the notice",
     "duration": "February 2027",
@@ -91,7 +91,7 @@
     "location": "Full-time, in person, New Delhi",
     "duration": "Four weeks, February 2027",
     "stipend": "Unpaid; no travel or accommodation allowance",
-    "verified_on": "2026-12-20",
+    "verified_on": "2026-12-21",
     "application_status": "open"
   },
   {
@@ -321,5 +321,24 @@
     "location": "Online",
     "duration": "22 September–3 October 2025",
     "stipend": "Cycle-specific stipend not reverified"
+  },
+  {
+    "id": "intern-clpr-rolling",
+    "cat": "intern",
+    "title": "Centre for Law and Policy Research – Rolling Internships",
+    "body": "CLPR invites applications for research, policy development and outreach internships. Submit a resume, relevant writing samples and a statement of purpose of up to 300 words through the official website. Placement depends on availability.",
+    "date": "2026-12-21",
+    "status": "published",
+    "source": "Centre for Law and Policy Research",
+    "link": "https://clpr.org.in/contact-us/",
+    "application_url": "https://clpr.org.in/contact-us/",
+    "deadline": null,
+    "deadline_label": "Apply at least one month before preferred internship period",
+    "eligibility": "Fourth- or fifth-year undergraduate students, graduate or postgraduate students; primarily law students, but other relevant backgrounds welcomed.",
+    "location": "Mode and internship location not specified on programme page",
+    "duration": "Minimum four weeks",
+    "stipend": "Not specified",
+    "verified_on": "2026-12-21",
+    "application_status": "rolling"
   }
 ]
