@@ -222,5 +222,145 @@
     "status": "published",
     "source": "India Code — Specific Relief Act, 1963; section 10 substituted effective 1 October 2018",
     "link": "https://www.indiacode.nic.in/bitstream/123456789/1583/7/A1963-47.pdf#page=5"
+  },
+  {
+    "id": "ed-20261222-current-pacs-cooperation",
+    "cat": "current",
+    "title": "Cooperative reform: the role of multipurpose PACS",
+    "body": "The Ministry of Cooperation's year-end review of 21 December highlights model bye-laws intended to broaden the functions of Primary Agricultural Credit Societies (PACS). For rural development, a multipurpose cooperative can connect members with services beyond lending. The model framework should not be confused with proof that every society has adopted it. Exam focus: member-led institutions, rural credit access and the need for transparent management. Mains practice: explain how diversification may improve cooperative viability while creating new governance risks.",
+    "date": "2026-12-22",
+    "status": "published",
+    "source": "PIB / Ministry of Cooperation — 21 December 2026",
+    "link": "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2352557&lang=1&reg=48"
+  },
+  {
+    "id": "ed-20261222-current-power-transmission",
+    "cat": "current",
+    "title": "Power sector review: why transmission matters for renewables",
+    "body": "The Ministry of Power's 21 December review reports that renewable-linked interstate transmission projects worth about Rs 1.40 lakh crore were approved during January–October 2026. Approval does not establish that the lines are operational. Transmission connects generation centres with demand centres; inadequate capacity can constrain delivery even when generation is available. UPSC focus: grid integration, infrastructure financing and land access. Mains practice: discuss why renewable capacity additions must be accompanied by investment in transmission and system flexibility.",
+    "date": "2026-12-22",
+    "status": "published",
+    "source": "PIB / Ministry of Power — 21 December 2026",
+    "link": "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2352234&lang=1&reg=3"
+  },
+  {
+    "id": "ed-20261222-current-standing-committee-followup",
+    "cat": "current",
+    "title": "Parliamentary committees: tracking government action",
+    "body": "On 21 December the Home Affairs department-related standing committee presented its 262nd and 263rd reports, reviewing government action on earlier recommendations concerning the 2026–27 grant demands of the North Eastern Region development and Home Affairs ministries. Action-taken reports enable follow-up scrutiny rather than merely recording initial recommendations. Presentation of a report does not itself enact a law or establish that every recommendation was accepted. Exam focus: financial accountability, legislative oversight and committee follow-up.",
+    "date": "2026-12-22",
+    "status": "published",
+    "source": "PIB / Rajya Sabha Secretariat — 21 December 2026",
+    "link": "https://www.pib.gov.in/PressReleseDetailm.aspx?PRID=2352501&lang=1&reg=3"
+  },
+  {
+    "id": "ed-20261222-mcq-capacity",
+    "cat": "mcq",
+    "title": "Contractual capacity at the time of agreement",
+    "body": "A person normally capable of contracting temporarily cannot understand a proposed transaction or assess its consequences. Which section directly addresses this test?",
+    "date": "2026-12-22",
+    "status": "published",
+    "source": "India Code — Indian Contract Act, 1872 (Act 9 of 1872)",
+    "link": "https://www.indiacode.nic.in/bitstream/123456789/2187/2/A187209.pdf#page=13",
+    "options": [
+      "Section 23",
+      "Section 12",
+      "Section 19",
+      "Section 7"
+    ],
+    "answer": 1,
+    "why": "Section 12 assesses understanding and rational judgment at the time of contracting."
+  },
+  {
+    "id": "ed-20261222-mcq-consent",
+    "cat": "mcq",
+    "title": "Consent and agreement",
+    "body": "Two parties use the same description but intend different objects. Which section defines the consent requirement?",
+    "date": "2026-12-22",
+    "status": "published",
+    "source": "India Code — Indian Contract Act, 1872 (Act 9 of 1872)",
+    "link": "https://www.indiacode.nic.in/bitstream/123456789/2187/2/A187209.pdf#page=13",
+    "options": [
+      "Section 13",
+      "Section 18",
+      "Section 21",
+      "Section 25"
+    ],
+    "answer": 0,
+    "why": "Section 13 requires agreement on the same subject in the same sense."
+  },
+  {
+    "id": "ed-20261222-mcq-undue-influence",
+    "cat": "mcq",
+    "title": "Undue influence in a dependent relationship",
+    "body": "A person exploits a position of dominance over another to secure an unfair contractual advantage. Which doctrine most directly applies?",
+    "date": "2026-12-22",
+    "status": "published",
+    "source": "India Code — Indian Contract Act, 1872 (Act 9 of 1872)",
+    "link": "https://www.indiacode.nic.in/bitstream/123456789/2187/2/A187209.pdf#page=14",
+    "options": [
+      "Mistake of law",
+      "Novation",
+      "Undue influence",
+      "Remission"
+    ],
+    "answer": 2,
+    "why": "Section 16 addresses abuse of a position capable of dominating another person's will."
+  },
+  {
+    "id": "ed-20261222-mcq-fraud-silence",
+    "cat": "mcq",
+    "title": "Fraud and duty to disclose",
+    "body": "When can silence concerning a material fact amount to fraud under section 17?",
+    "date": "2026-12-22",
+    "status": "published",
+    "source": "India Code — Indian Contract Act, 1872 (Act 9 of 1872)",
+    "link": "https://www.indiacode.nic.in/bitstream/123456789/2187/2/A187209.pdf#page=14",
+    "options": [
+      "In every commercial negotiation",
+      "Never",
+      "Only when the contract is registered",
+      "When a duty to disclose exists or silence amounts to an assertion"
+    ],
+    "answer": 3,
+    "why": "The explanation to section 17 recognizes these exceptions to the ordinary rule about silence."
+  },
+  {
+    "id": "ed-20261222-mcq-unilateral-mistake",
+    "cat": "mcq",
+    "title": "Unilateral factual mistake",
+    "body": "One party alone misunderstands a fact. Under section 22, what is the effect of that circumstance alone?",
+    "date": "2026-12-22",
+    "status": "published",
+    "source": "India Code — Indian Contract Act, 1872 (Act 9 of 1872)",
+    "link": "https://www.indiacode.nic.in/bitstream/123456789/2187/2/A187209.pdf#page=16",
+    "options": [
+      "The agreement is automatically void",
+      "The contract is not voidable merely on that ground",
+      "The contract becomes illegal",
+      "The other party must pay a penalty"
+    ],
+    "answer": 1,
+    "why": "Section 22 does not make a contract voidable solely because one party made a factual mistake."
+  },
+  {
+    "id": "ed-20261222-notes-contract-formation",
+    "cat": "notes",
+    "title": "Contract formation: capacity, consent and lawful purpose",
+    "body": "For a problem question, begin with section 10: check whether the agreement satisfies the requirements for enforceability. Next apply sections 11 and 12 to capacity, including the person's ability to understand the transaction when it is made. Under sections 13 and 14, distinguish actual agreement from defects affecting freedom of consent. Example: a temporarily delirious adult may lack capacity even though normally competent. Finally, check lawful consideration and purpose under section 23 and whether another provision declares the agreement void. Do not assume that every agreement must be written; separate statutory formalities may apply.",
+    "date": "2026-12-22",
+    "status": "published",
+    "source": "India Code — Indian Contract Act, 1872 (Act 9 of 1872)",
+    "link": "https://www.indiacode.nic.in/bitstream/123456789/2187/2/A187209.pdf#page=13"
+  },
+  {
+    "id": "ed-20261222-notes-fraud-misrepresentation",
+    "cat": "notes",
+    "title": "Fraud versus misrepresentation: exam answer framework",
+    "body": "Sections 17 and 18 distinguish deliberate deception from misleading statements or conduct falling within the statutory definition of misrepresentation. For example, a seller who knowingly conceals a defect may commit fraud; an honestly believed but unjustified factual assertion may be misrepresentation. Under section 19, establish that the defect actually induced consent before discussing avoidance. The ordinary-diligence exception concerns misrepresentation and fraudulent silence, not every form of fraud. A party induced by fraud or misrepresentation may also seek performance on the statutory terms. Structure an answer around conduct, intention, causation, exception and remedy.",
+    "date": "2026-12-22",
+    "status": "published",
+    "source": "India Code — Indian Contract Act, 1872 (Act 9 of 1872)",
+    "link": "https://www.indiacode.nic.in/bitstream/123456789/2187/2/A187209.pdf#page=15"
   }
 ]
