@@ -1,5 +1,24 @@
 [
   {
+    "id": "intern-sebi-legal-feb-2027",
+    "cat": "intern",
+    "title": "SEBI Legal Internship — February 2027",
+    "body": "The February intake is accepting applications under SEBI's monthly legal internship scheme. Interns assist with securities regulation research, case summaries and legal assignments. Selection is merit-based; an institutional cover letter is required.",
+    "date": "2027-01-01",
+    "status": "published",
+    "source": "Securities and Exchange Board of India",
+    "link": "https://www.sebi.gov.in/sebi_data/GUIDELINES_FOR_LEGAL_INTERNSHIP.pdf",
+    "application_url": "https://www.sebi.gov.in/sebiweb/other/OtherAction.do?doLegalIntership2022=yes",
+    "deadline": "2027-01-07",
+    "deadline_label": "7 January 2027",
+    "eligibility": "Fourth or final year of five-year LLB, or second or final year of three-year LLB at BCI- and UGC-recognised institutions; minimum 60% aggregate or equivalent; under 28; final semester exam not yet taken.",
+    "location": "Mumbai, full-time in person",
+    "duration": "At least four weeks, February 2027",
+    "stipend": "₹10,000 may be awarded after satisfactory completion and certification",
+    "verified_on": "2027-01-01",
+    "application_status": "open"
+  },
+  {
     "id": "intern-ifsca-legal-2027",
     "cat": "intern",
     "title": "IFSCA Legal Internship 2027",
@@ -54,7 +73,7 @@
     "duration": "Not specified",
     "stipend": "Not specified",
     "verified_on": "2026-12-30",
-    "application_status": "open"
+    "application_status": "closed"
   },
   {
     "id": "intern-cgslsa-feb-2027",
@@ -129,8 +148,8 @@
     "location": "Jabalpur, Madhya Pradesh; internship mode not expressly stated in the notice.",
     "duration": "21 days, 7–27 January 2027",
     "stipend": "Not specified in the official notice",
-    "verified_on": "2026-12-24",
-    "application_status": "open"
+    "verified_on": "2027-01-01",
+    "application_status": "closed"
   },
   {
     "id": "intern-iwtma-swayam-8ee9671f",
@@ -149,7 +168,7 @@
     "duration": "Six months; listed start 1 January 2027",
     "stipend": "₹12,000 per month",
     "verified_on": "2026-12-30",
-    "application_status": "open"
+    "application_status": "closed"
   },
   {
     "id": "intern-clpr-rolling",
@@ -262,8 +281,8 @@
     "location": "Full-time, in person, New Delhi",
     "duration": "Four weeks, February 2027",
     "stipend": "Unpaid; no travel or accommodation allowance",
-    "verified_on": "2026-12-22",
-    "application_status": "open"
+    "verified_on": "2027-01-01",
+    "application_status": "closed"
   },
   {
     "id": "intern-prs-rolling",
